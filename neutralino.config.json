@@ -1,0 +1,33 @@
+{
+  "applicationId": "com.midify",
+  "version": "1.0.0",
+  "defaultMode": "window",
+  "documentRoot": "/build/",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "nativeAllowList": ["app.*"],
+  "modes": {
+    "window": {
+      "title": "MidiFly",
+      "width": 1632,
+      "height": 918,
+      "minWidth": 400,
+      "minHeight": 200,
+      "icon": "/public/logo192.png",
+      "borderless": true
+    }
+  },
+  "cli": {
+    "binaryName": "midifly-ui",
+    "resourcesPath": "/build/",
+    "extensionsPath": "/extensions/",
+    "clientLibrary": "/public/neutralino.js",
+    "binaryVersion": "4.6.0",
+    "clientVersion": "3.5.0",
+    "frontendLibrary": {
+      "patchFile": "/public/index.html",
+      "devUrl": "http://localhost:3000"
+    }
+  }
+}
