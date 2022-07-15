@@ -1,0 +1,80 @@
+@use 'sass:color';
+@import '../../../variables';
+
+.main-menu {
+  font-size: 13px;
+
+  &.underline .underline {
+    text-decoration: underline;
+  }
+
+  .top-menu {
+    color: $white-text;
+    display: inline-block;
+    padding: 3px 8px;
+    cursor: default;
+    border-radius: 5px;
+    position: relative;
+
+    .blur & {
+      color: $white-text-blur;
+    }
+
+    &.highlight {
+      outline: 1px solid $secondary;
+    }
+
+    &:hover,
+    &.active {
+      background-color: #fff3;
+    }
+
+    .drop-menu {
+      position: absolute;
+      background-color: $menu;
+      left: 0;
+      top: 24px;
+      padding: 5px 0;
+      border-radius: 5px;
+      box-shadow: 0 0 5px #0008;
+
+      .sep {
+        height: 1px;
+        background-color: #fff6;
+        margin: 4px 0;
+      }
+
+      .menu-item {
+        white-space: nowrap;
+        padding: 4px;
+        display: flex;
+        gap: 4px;
+
+        &.active {
+          background-color: $menu-hover;
+        }
+
+        &.disabled {
+          color: color.scale($white-text, $alpha: -50%);
+        }
+
+        .menu-icon {
+          min-width: 16px;
+        }
+
+        .menu-label {
+          flex: 1;
+        }
+
+        .menu-hotkey {
+          align-self: right;
+          margin-left: 3em;
+        }
+
+        .menu-submenu {
+          min-width: 16px;
+        }
+      }
+    }
+  }
+}

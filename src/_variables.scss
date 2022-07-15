@@ -1,0 +1,18 @@
+@use 'sass:color';
+
+$primary: hsl(36, 70%, 35%);
+$secondary: color.adjust($primary, $hue: 180deg);
+$play: hsl(140, 75%, 40%);
+$forward: hsl(140, 95%, 60%);
+$stop: hsl(0, 75%, 40%);
+
+$white-text: #eee;
+$white-text-blur: #ccc;
+$title-bar: $primary;
+$title-bar-blur: color.scale($primary, $saturation: -10%, $lightness: -5%);
+$menu: color.scale($primary, $saturation: -30%, $lightness: -10%);
+$menu-hover: $secondary;
+$panelbar-left: color.scale($primary, $saturation: -20%, $lightness: -20%);
+$panel-left: color.scale($primary, $saturation: -10%, $lightness: -40%);
+$tab-bar: color.scale($primary, $lightness: -50%);
+$tab: color.scale($primary, $saturation: 30%, $lightness: 10%);

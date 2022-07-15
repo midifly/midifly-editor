@@ -1,0 +1,29 @@
+@import '../../variables';
+
+$size: 48px;
+
+.panel-bar {
+  &.position-left {
+    background-color: $panelbar-left;
+    width: $size;
+  }
+
+  .panel-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: $size;
+    color: #fff8;
+
+    cursor: pointer;
+
+    &.active {
+      box-shadow: 2px 0 0 0 #fff inset;
+      color: #fff;
+    }
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}

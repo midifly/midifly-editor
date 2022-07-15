@@ -1,18 +1,40 @@
 {
-  "name": "midifly-ui",
+  "name": "@midifly/midifly-ui",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^6.1.1",
+    "@fortawesome/free-regular-svg-icons": "^6.1.1",
+    "@fortawesome/free-solid-svg-icons": "^6.1.1",
+    "@fortawesome/react-fontawesome": "^0.2.0",
+    "@midifly/midifly-parse": "file:../midifly-parse",
+    "assert-browserify": "^2.0.0",
+    "babel-plugin-macros": "^3.1.0",
+    "buffer-browserify": "^0.2.5",
+    "mobx": "^6.6.1",
+    "mobx-react": "^7.5.2",
+    "mobx-utils": "^6.0.5",
+    "react": "^18.2.0",
+    "react-app-rewired": "^2.2.1",
+    "react-dom": "^18.2.0",
+    "react-draggable": "^4.4.5",
+    "react-scripts": "^5.0.1",
+    "react-tooltip": "^4.2.21",
+    "sass": "^1.53.0",
+    "stream-browserify": "^3.0.0",
+    "web-vitals": "^2.1.4",
+    "cross-env": "^7.0.3",
+    "npm-run-all": "^4.1.5"
+  },
+  "devDependencies": {
     "@testing-library/jest-dom": "^5.16.4",
     "@testing-library/react": "^13.3.0",
-    "@testing-library/user-event": "^13.5.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-scripts": "5.0.1",
-    "web-vitals": "^2.1.4"
+    "@testing-library/user-event": "^13.5.0"
   },
   "scripts": {
-    "start": "react-scripts start",
+    "start": "npm-run-all --parallel start:server start:ui",
+    "start:server": "cross-env BROWSER=none react-app-rewired start",
+    "start:ui": "neu run --frontend-lib-dev",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"

@@ -1,0 +1,44 @@
+@use 'sass:color';
+@import './variables';
+
+.midifly {
+  display: flex;
+  flex-flow: column;
+  height: 100vh;
+  color: $white-text;
+
+  .body {
+    display: flex;
+    flex: 1;
+
+    .content-wrapper {
+      flex: 1;
+    }
+  }
+
+  footer {
+    background-color: #444;
+    color: #fff;
+    min-height: 30px;
+  }
+}
+
+// Common stuff
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  color: $white-text;
+  border-radius: 3px;
+  background-color: transparent;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #fff3;
+  }
+  &:active {
+    background-color: $secondary;
+  }
+}

@@ -6,7 +6,14 @@
   "url": "/",
   "enableServer": true,
   "enableNativeAPI": true,
-  "nativeAllowList": ["app.*"],
+  "nativeAllowList": [
+    "app.*",
+    "clipboard.*",
+    "events.*",
+    "filesystem.*",
+    "os.*",
+    "window.*"
+  ],
   "modes": {
     "window": {
       "title": "MidiFly",
@@ -15,7 +22,9 @@
       "minWidth": 400,
       "minHeight": 200,
       "icon": "/public/logo192.png",
-      "borderless": true
+      "borderless": true,
+      "enableInspector": true,
+      "resizable": true
     }
   },
   "cli": {

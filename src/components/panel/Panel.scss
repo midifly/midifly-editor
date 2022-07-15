@@ -1,0 +1,54 @@
+@use 'sass:color';
+@import '../../variables';
+
+.panel {
+  min-width: 172px;
+  position: relative;
+  display: flex;
+  flex-flow: column;
+
+  &.position-left {
+    background-color: $panel-left;
+
+    .handle {
+      width: 6px;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      cursor: ew-resize;
+    }
+  }
+
+  h1 {
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    margin: 0;
+    padding: 0 10px;
+    font-size: 12px;
+    border-bottom: 1px solid #fff8;
+    box-shadow: 0 2px 2px #0008;
+    height: 30px;
+  }
+
+  section {
+    flex: 1;
+    padding: 0 10px;
+    overflow-y: auto;
+
+    .scroll-wrapper {
+      padding: 10px 0;
+    }
+  }
+
+  .handle {
+    position: absolute;
+    transition: background-color 0.3s linear;
+    background-color: transparent;
+
+    &:hover,
+    &.dragging {
+      background-color: color.scale($secondary, $lightness: 30%);
+    }
+  }
+}

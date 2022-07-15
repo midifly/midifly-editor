@@ -1,0 +1,19 @@
+@import '../../variables';
+
+.tab-bar {
+  height: 30px;
+  background-color: $tab-bar;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #fff8;
+  box-shadow: 0 2px 2px #0008;
+
+  .tab-scroll {
+    display: flex;
+    flex-flow: row;
+    gap: 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin-left: 8px;
+  }
+}

@@ -1,0 +1,76 @@
+@use 'sass:color';
+@import '../../variables';
+
+.tab {
+  padding: 8px 4px 8px 8px;
+  display: flex;
+  align-items: center;
+  background-color: color.scale($tab, $saturation: -30%, $lightness: -30%);
+  height: 28px;
+  border-radius: 5px 5px 0 0;
+  font-size: 13px;
+  cursor: pointer;
+  gap: 6px;
+
+  .icon {
+    font-size: 0.9em;
+    margin-right: 2px;
+    margin-left: 2px;
+  }
+
+  .close {
+    padding: 2px 0px;
+    margin-left: -2px;
+    margin-top: 2px;
+    color: transparent;
+    width: 17px;
+
+    &.modified {
+      position: relative;
+
+      &:after {
+        position: absolute;
+        left: 0px;
+        top: 1px;
+        content: '⬤';
+        color: #fff;
+        font-size: 10px;
+        padding: 0 4px;
+        pointer-events: none;
+      }
+
+      &:hover {
+        color: $white-text;
+
+        &:after {
+          display: none;
+        }
+      }
+    }
+  }
+
+  &.active {
+    background-color: $tab;
+    color: #fff;
+
+    & > * {
+      filter: drop-shadow(1px 1px 0 #0003);
+    }
+
+    .close {
+      &:not(.modified) {
+        color: #fff;
+      }
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+
+  &:hover {
+    .close:not(.modified) {
+      color: $white-text;
+    }
+  }
+}
