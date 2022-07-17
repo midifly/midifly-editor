@@ -13,6 +13,14 @@
 
     .content-wrapper {
       flex: 1;
+      display: flex;
+      flex-flow: column;
+
+      .main-content {
+        flex: 1;
+        display: flex;
+        flex-flow: column;
+      }
     }
   }
 
