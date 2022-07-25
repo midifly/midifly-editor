@@ -3,21 +3,26 @@ const render = props => (ctx, frame) => {
 };
 
 const drawKeyboard = (props, ctx) => {
-  const keyHeight = props.height / 128;
+  const keyHeight = props.vZoom + 11;
 
-  ctx.font = '16px sans-serif';
-  ctx.fillStyle = '#111';
+  ctx.font = `${keyHeight}px sans-serif`;
   ctx.strokeStyle = '#111';
 
   for (let i = 127; i >= 0; i--) {
-    // Alternate between white and black keys
-    [1, 3, 6, 8, 10].includes(i % 12)
-      ? ctx.fillRect(0, (127 - i) * keyHeight, props.width, keyHeight)
-      : ctx.strokeRect(0, (127 - i) * keyHeight, props.width, keyHeight);
+    ctx.beginPath();
+    ctx.rect(0, (127 - i) * keyHeight, props.width, keyHeight);
 
-    // Show C's on octave
+    // Alternate between white and black keys
+    ctx.fillStyle = [1, 3, 6, 8, 10].includes(i % 12) ? '#111' : '#fff';
+
+    ctx.fill();
+    ctx.stroke();
+    ctx.closePath();
+
+    // Show C's on octaves
     if (i % 12 === 0) {
-      ctx.fillText(`C${i / 12 - 1}`, 1, (127 - i + 1) * keyHeight - 3);
+      ctx.fillStyle = '#111';
+      ctx.fillText(`C${i / 12 - 1}`, 1, (127 - i + 1) * keyHeight - 2);
     }
   }
 };

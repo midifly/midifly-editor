@@ -18,6 +18,7 @@ import { Provider } from 'mobx-react';
 import React, { useEffect, useState } from 'react';
 import ReactTooltip from 'react-tooltip';
 import './App.scss';
+import Editor from './components/editor/Editor';
 import Keyboard from './components/editor/Keyboard';
 import PanelBar from './components/panel/PanelBar';
 import TabBar from './components/tab-bar/TabBar';
@@ -71,7 +72,12 @@ function App() {
           <div className="content-wrapper">
             <div className="main-content">
               <TabBar />
-              <Keyboard />
+              <div className="editor-wrapper">
+                <div className="scroll-wrapper">
+                  <Keyboard />
+                  <Editor />
+                </div>
+              </div>
               <PanelBar position="right" />
             </div>
             <PanelBar position="bottom" />

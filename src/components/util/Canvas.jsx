@@ -108,6 +108,7 @@ const useCanvas = (draw, options = {}) => {
       options.beforeDraw && options.beforeDraw(context, canvas);
 
       // Draw
+      context.translate(0, 0.25);
       draw(context, frameCount);
       if (options.isAnimated) {
         animationFrameId = window.requestAnimationFrame(render);
