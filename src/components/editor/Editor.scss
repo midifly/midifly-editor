@@ -1,0 +1,31 @@
+@import '../../variables';
+
+.editor {
+  .header {
+    height: 36px;
+    position: sticky;
+    top: 0;
+    background-color: $background;
+    border-bottom: 1px solid #000;
+
+    text {
+      alignment-baseline: hanging;
+    }
+  }
+
+  .row {
+    stroke: #000;
+
+    &.white {
+      fill: #fff2;
+    }
+    &.black {
+      fill: #0002;
+    }
+  }
+
+  .m-line,
+  .b-line {
+    shape-rendering: crispEdges;
+  }
+}

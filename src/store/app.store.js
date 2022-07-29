@@ -26,6 +26,10 @@ export default class ApplicationStore {
       ]
     }
   };
+  keyboard = {
+    zoom: 1,
+    width: 80
+  };
   isPlaying = false;
   fastPlay = false;
   menu = menuConfig;
@@ -58,6 +62,13 @@ export default class ApplicationStore {
     } else {
       this.panels[position].size.width += moveEvent.movementX;
     }
+  }
+
+  resizeKeyboard(moveEvent) {
+    this.keyboard.width = Math.max(
+      40,
+      this.keyboard.width + moveEvent.movementX
+    );
   }
 
   play() {

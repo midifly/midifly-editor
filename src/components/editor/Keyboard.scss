@@ -1,4 +1,48 @@
+@use 'sass:color';
+@import '../../variables';
+
 .keyboard {
   position: sticky;
   left: 0;
+  z-index: 1;
+
+  .controls {
+    height: 36px;
+    position: sticky;
+    top: 0;
+    background-color: $background;
+    border: 1px solid #000;
+    border-left: none;
+    border-top: none;
+  }
+
+  .key {
+    stroke: #000;
+
+    &.white {
+      fill: #fffc;
+    }
+    &.black {
+      fill: #000c;
+    }
+  }
+
+  text {
+    alignment-baseline: hanging;
+  }
+
+  .handle {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: transparent;
+    cursor: col-resize;
+    transition: background-color 0.3s linear;
+
+    &:hover {
+      background-color: color.scale($secondary, $lightness: 30%);
+    }
+  }
 }

@@ -1,4 +1,3 @@
-@use 'sass:color';
 @import './variables';
 
 .midifly {
@@ -26,6 +25,7 @@
           width: 100%;
           height: 100%;
           overflow: scroll;
+          background-color: $background;
 
           .scroll-wrapper {
             position: absolute;
